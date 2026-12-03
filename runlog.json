@@ -1,5 +1,27 @@
 [
  {
+  "target_date": "2026/12/03",
+  "ran_at": "2026/12/03 14:36",
+  "trigger": "手動",
+  "mode": "更新股價＋同步＋全分頁",
+  "status": "success",
+  "steps": [
+   "更新股價（快照滾動）：success",
+   "同步股價 Wealth OS：success",
+   "國泰漲跌：success",
+   "除息日同步日曆（ETF＋個股）：success",
+   "跌幅查詢頁資料：success",
+   "正二分析部署：success",
+   "加碼損益：success",
+   "加碼報告雲端硬碟：success",
+   "第二波加碼報告雲端硬碟：success",
+   "資金來源：success",
+   "複委託：success",
+   "國泰報酬：success"
+  ],
+  "run_url": "https://github.com/yaojing277/stock-notify/actions/runs/47050498431"
+ },
+ {
   "target_date": "2026/12/02",
   "ran_at": "2026/12/02 14:36",
   "trigger": "手動",
@@ -912,18 +934,5 @@
    "正二分析部署：success"
   ],
   "run_url": "https://github.com/yaojing277/stock-notify/actions/runs/36598200606"
- },
- {
-  "target_date": "2026/09/03",
-  "ran_at": "2026/09/03 02:47",
-  "trigger": "手動",
-  "mode": "首次設定：建立排程執行紀錄機制",
-  "status": "success",
-  "steps": [
-   "建立 schedule_runlog.html",
-   "建立 publish_projects.py",
-   "projects.html 加入連結"
-  ],
-  "run_url": ""
  }
 ]
