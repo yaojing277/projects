@@ -1,15 +1,15 @@
 [
  {
   "target_date": "2026/12/23",
-  "ran_at": "2026/12/23 14:07",
-  "trigger": "手動",
+  "ran_at": "2026/12/23 21:50",
+  "trigger": "排程",
   "mode": "更新股價＋同步＋全分頁",
-  "status": "failure",
+  "status": "success",
   "steps": [
    "更新股價（快照滾動）：success",
    "同步股價 Wealth OS：success",
    "國泰漲跌：success",
-   "除息日同步日曆（ETF＋個股）：failure",
+   "除息日同步日曆（ETF＋個股）：success",
    "跌幅查詢頁資料：success",
    "正二分析部署：success",
    "加碼損益：success",
@@ -19,7 +19,7 @@
    "複委託：success",
    "國泰報酬：success"
   ],
-  "run_url": "https://github.com/yaojing277/stock-notify/actions/runs/51261414003"
+  "run_url": "https://github.com/yaojing277/stock-notify/actions/runs/51347474412"
  },
  {
   "target_date": "2026/12/22",
