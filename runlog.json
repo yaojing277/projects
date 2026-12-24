@@ -1,7 +1,7 @@
 [
  {
   "target_date": "2026/12/24",
-  "ran_at": "2026/12/24 14:26",
+  "ran_at": "2026/12/25 00:27",
   "trigger": "手動",
   "mode": "更新股價＋同步＋全分頁",
   "status": "success",
@@ -19,7 +19,7 @@
    "複委託：success",
    "國泰報酬：success"
   ],
-  "run_url": "https://github.com/yaojing277/stock-notify/actions/runs/51525584767"
+  "run_url": "https://github.com/yaojing277/stock-notify/actions/runs/51623959619"
  },
  {
   "target_date": "2026/12/23",
