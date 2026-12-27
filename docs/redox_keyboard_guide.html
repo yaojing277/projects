@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>從零組裝 Redox 鍵盤（重點整理）</title>
+<style>
+  :root { --bg:#0f1117; --surface:#1a1d27; --surface2:#22263a; --border:#2e3250; --accent:#7d9aff;
+          --yellow:#fbbf24; --text:#e2e8f0; --text2:#a3b1c6; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:'PingFang TC','Microsoft JhengHei','Segoe UI',sans-serif;
+         line-height:1.75; padding:32px 16px 64px; }
+  main { max-width:760px; margin:0 auto; }
+  h1 { font-size:1.8rem; line-height:1.3; }
+  h2 { font-size:1.2rem; margin:36px 0 12px; }
+  .lead { color:var(--text2); margin-top:8px; }
+  a { color:var(--accent); }
+  table { width:100%; border-collapse:collapse; background:var(--surface); }
+  th, td { text-align:left; vertical-align:top; padding:10px 14px; border:1px solid var(--border); }
+  thead th { background:var(--surface2); }
+  tbody th { white-space:nowrap; }
+  ul, ol { padding-left:1.5em; }
+  li { margin:8px 0; }
+  code { font-family:Menlo,Consolas,monospace; font-size:.9em; overflow-wrap:anywhere; }
+  pre { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:14px; overflow-x:auto; margin:12px 0; }
+  pre code { overflow-wrap:normal; }
+  .note { background:var(--surface); border:1px solid var(--yellow); border-radius:10px; padding:16px 20px; margin-top:36px; }
+  .note h2 { margin:0 0 8px; color:var(--yellow); }
+  footer { color:var(--text2); font-size:.88rem; border-top:1px solid var(--border); margin-top:36px; padding-top:16px; }
+  @media print { :root { --bg:#fff; --surface:#fff; --surface2:#eee; --border:#bbb; --accent:#1d4ed8; --yellow:#8a5a00; --text:#111; --text2:#444; } body { padding:0; } }
+</style>
+</head>
+<body>
+<main>
+<h1>從零組裝 Redox 鍵盤（重點整理）</h1>
+<p class="lead">Redox 是左右分離的人體工學機械鍵盤，兩半可依肩寬擺放，減輕手腕與肩部負擔。</p>
+
+<h2>材料與工具</h2>
+<table>
+<thead><tr><th>類別</th><th>項目</th></tr></thead>
+<tbody>
+<tr><th>電子零件</th><td>左右 PCB 各 1、Arduino Pro Micro ×2、1N4148 二極體 60~70 顆、4.7kΩ 電阻數顆</td></tr>
+<tr><th>鍵盤零件</th><td>機械軸 60~70 顆、鍵帽組、外殼（可 3D 列印）</td></tr>
+<tr><th>線材</th><td>USB 傳輸線、連接左右兩半的 TRRS 線或 USB 線</td></tr>
+<tr><th>工具</th><td>電烙鐵、焊錫、助焊劑、鑷子、剝線鉗、剪線鉗、螺絲起子、熱縮管、三用電表（選配）</td></tr>
+</tbody>
+</table>
+
+<h2>設計檔下載</h2>
+<pre><code>git clone https://gitcode.com/gh_mirrors/re/redox-keyboard</code></pre>
+<ul>
+<li>PCB：<code>redox/pcb/rev1.0/kicad_files/</code></li>
+<li>外殼：<code>redox/case/</code></li>
+<li>韌體：<code>redox/firmware/</code></li>
+</ul>
+
+<h2>組裝步驟</h2>
+<ol>
+<li><strong>焊二極體</strong>：每軸一顆，有白線的一端是負極。先固定一腳，再焊另一腳。</li>
+<li><strong>焊電阻等元件</strong>：先核對阻值。</li>
+<li><strong>焊控制器</strong>：腳位密集、容易短路，先焊對角兩腳定位。</li>
+<li><strong>PCB 裝入外殼</strong>：螺絲不要鎖太緊。</li>
+<li><strong>裝軸體與鍵帽</strong>：對準方向，壓到有「喀」一聲。</li>
+<li><strong>無線版 Redox-W</strong>：另焊 nRF51822 等無線模組、裝電池，並組裝 USB 接收器。</li>
+<li><strong>RGB（選配）</strong>：焊 WS2812B 燈條，核對 VCC、GND、DATA。</li>
+<li><strong>刷韌體</strong>：在 QMK Toolbox 選韌體檔，按下鍵盤的重置鍵，再點 Flash。</li>
+<li><strong>逐鍵測試</strong>：沒反應時，檢查二極體方向、虛焊、軸體接觸與韌體設定。</li>
+</ol>
+
+<section class="note">
+<h2>動工前請留意</h2>
+<p>原文註明部分內容由 AI 輔助生成。以下是整理時的補充，不是原文內容；實作請以 Redox 官方專案的組裝說明為準。</p>
+<ul>
+<li><strong>軸體可能要焊接</strong>：原文只寫插入軸座。若 PCB 沒有熱插拔座，軸體必須焊上，安裝順序也會跟著改變。</li>
+<li><strong>TRRS 線不要熱插拔</strong>：插拔時可能瞬間短路，請先拔掉 USB。</li>
+<li><strong>無線版電池先查規格</strong>：原文寫鋰電池，但沒有型號與電壓，不要直接照買。</li>
+</ul>
+</section>
+
+<footer>
+整理自 gitblog_00529〈<a href="https://blog.csdn.net/gitblog_00529/article/details/141347294">如何从零开始组装Redox键盘：新手友好的完整教程</a>〉（CSDN，2026-05-10）。原文標示 CC 4.0 BY-SA；本頁為正體中文摘要改寫並加上補充，同樣以 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant">CC BY-SA 4.0</a> 授權。整理日期：2026-12-28。
+</footer>
+</main>
+</body>
+</html>

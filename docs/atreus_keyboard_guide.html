@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keyboardio Atreus 鍵盤使用教學</title>
+<style>
+  :root { --bg:#0f1117; --surface:#1a1d27; --surface2:#22263a; --border:#2e3250; --accent:#7d9aff;
+          --yellow:#fbbf24; --text:#e2e8f0; --text2:#a3b1c6; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:'PingFang TC','Microsoft JhengHei','Segoe UI',sans-serif;
+         line-height:1.75; padding:32px 16px 64px; }
+  main { max-width:760px; margin:0 auto; }
+  h1 { font-size:1.8rem; line-height:1.3; }
+  h2 { font-size:1.2rem; margin:36px 0 12px; }
+  .lead { color:var(--text2); margin-top:8px; }
+  a { color:var(--accent); }
+  table { width:100%; border-collapse:collapse; background:var(--surface); }
+  th, td { text-align:left; vertical-align:top; padding:10px 14px; border:1px solid var(--border); }
+  thead th { background:var(--surface2); }
+  tbody th { white-space:nowrap; }
+  ul, ol { padding-left:1.5em; }
+  li { margin:8px 0; }
+  code { font-family:Menlo,Consolas,monospace; font-size:.9em; overflow-wrap:anywhere; }
+  pre { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:14px; overflow-x:auto; margin:12px 0; }
+  pre code { overflow-wrap:normal; }
+  .note { background:var(--surface); border:1px solid var(--yellow); border-radius:10px; padding:16px 20px; margin-top:36px; }
+  .note h2 { margin:0 0 8px; color:var(--yellow); }
+  footer { color:var(--text2); font-size:.88rem; border-top:1px solid var(--border); margin-top:36px; padding-top:16px; }
+  @media print { :root { --bg:#fff; --surface:#fff; --surface2:#eee; --border:#bbb; --accent:#1d4ed8; --yellow:#8a5a00; --text:#111; --text2:#444; } body { padding:0; } }
+  h3 { font-size:1rem; margin:24px 0 8px; }
+  .warn { margin-top:24px; }
+  .scroll { overflow-x:auto; margin-bottom:12px; }
+  .kb { display:flex; flex-wrap:wrap; gap:14px 28px; margin:12px 0; }
+  .half { flex:1 1 300px; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:5px; }
+  .key { display:flex; align-items:center; justify-content:center; min-height:44px; padding:2px; text-align:center;
+         background:var(--surface2); border:1px solid var(--border); border-radius:6px; font:600 .82rem/1.2 inherit; font-family:inherit; }
+  .key.layer { border-color:var(--accent); color:var(--accent); }
+  .key.off { background:none; color:var(--text2); font-weight:400; }
+  @media print { .kb { flex-wrap:nowrap; break-inside:avoid; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Keyboardio Atreus 鍵盤使用教學</h1>
+<p class="lead">44 鍵的人體工學機械鍵盤，數字、符號與功能鍵都靠切換層輸入。本頁的鍵位圖由實機讀出，為出廠配置。</p>
+
+<section class="note warn">
+<h2>改鍵前先備份</h2>
+<p>本機韌體是 <code>0.92.6+116</code>。2024 年論壇有 Mac 使用者在 0.92.6 回報：用 Chrysalis 存檔後，偶爾會有 2～3 個鍵變成別的鍵。原因未定案，做法見<a href="#safe">安全改鍵流程</a>。</p>
+</section>
+
+<h2>三個層怎麼切換</h2>
+<div class="scroll"><table>
+<thead><tr><th>層</th><th>內容</th><th>進入</th><th>離開</th></tr></thead>
+<tbody>
+<tr><th>第 0 層</th><td>英文字母</td><td>開機預設</td><td>—</td></tr>
+<tr><th>第 1 層</th><td>數字、符號、方向鍵</td><td>按住 <code>Fn</code></td><td>放開 <code>Fn</code></td></tr>
+<tr><th>第 2 層</th><td>F1～F12、音量、播放</td><td>按住 <code>Fn</code>，點一下左下角的 <code>Upper</code></td><td>點一下 <code>Fn</code> 或左下角</td></tr>
+</tbody>
+</table></div>
+<p><code>Fn</code> 在右手拇指區，官方文件稱為 Fun。第 2 層會鎖定，放開按鍵仍留在該層；打字忽然變成功能鍵時，點一下 <code>Fn</code> 就能回來。</p>
+
+<h2>鍵位圖</h2>
+<p>藍框是切換層的鍵，「▽」沿用較低層的鍵，「✕」是停用。手機上左右兩半會上下排列，上面是左手。</p>
+<h3>第 0 層：英文字母</h3>
+<div class="kb" role="group" aria-label="第 0 層鍵位"><div class="half"><kbd class="key">Q</kbd><kbd class="key">W</kbd><kbd class="key">E</kbd><kbd class="key">R</kbd><kbd class="key">T</kbd><span class="gap"></span><kbd class="key">A</kbd><kbd class="key">S</kbd><kbd class="key">D</kbd><kbd class="key">F</kbd><kbd class="key">G</kbd><span class="gap"></span><kbd class="key">Z</kbd><kbd class="key">X</kbd><kbd class="key">C</kbd><kbd class="key">V</kbd><kbd class="key">B</kbd><kbd class="key">`</kbd><kbd class="key">Esc</kbd><kbd class="key">Tab</kbd><kbd class="key">⌘</kbd><kbd class="key">⇧</kbd><kbd class="key">⌫</kbd><kbd class="key">Ctrl</kbd></div><div class="half"><span class="gap"></span><kbd class="key">Y</kbd><kbd class="key">U</kbd><kbd class="key">I</kbd><kbd class="key">O</kbd><kbd class="key">P</kbd><span class="gap"></span><kbd class="key">H</kbd><kbd class="key">J</kbd><kbd class="key">K</kbd><kbd class="key">L</kbd><kbd class="key">;</kbd><kbd class="key">\</kbd><kbd class="key">N</kbd><kbd class="key">M</kbd><kbd class="key">,</kbd><kbd class="key">.</kbd><kbd class="key">/</kbd><kbd class="key">⌥</kbd><kbd class="key">Space</kbd><kbd class="key layer">Fn</kbd><kbd class="key">-</kbd><kbd class="key">&#x27;</kbd><kbd class="key">Enter</kbd></div></div>
+<h3>第 1 層：數字與符號</h3>
+<div class="kb" role="group" aria-label="第 1 層鍵位"><div class="half"><kbd class="key">!</kbd><kbd class="key">@</kbd><kbd class="key">↑</kbd><kbd class="key">$</kbd><kbd class="key">%</kbd><span class="gap"></span><kbd class="key">(</kbd><kbd class="key">←</kbd><kbd class="key">↓</kbd><kbd class="key">→</kbd><kbd class="key">)</kbd><span class="gap"></span><kbd class="key">[</kbd><kbd class="key">]</kbd><kbd class="key">#</kbd><kbd class="key">{</kbd><kbd class="key">}</kbd><kbd class="key">^</kbd><kbd class="key layer">Upper</kbd><kbd class="key">Ins</kbd><kbd class="key">⌘</kbd><kbd class="key">⇧</kbd><kbd class="key">Del</kbd><kbd class="key">Ctrl</kbd></div><div class="half"><span class="gap"></span><kbd class="key">PgUp</kbd><kbd class="key">7</kbd><kbd class="key">8</kbd><kbd class="key">9</kbd><kbd class="key">⌫</kbd><span class="gap"></span><kbd class="key">PgDn</kbd><kbd class="key">4</kbd><kbd class="key">5</kbd><kbd class="key">6</kbd><kbd class="key off">▽</kbd><kbd class="key">&amp;</kbd><kbd class="key">*</kbd><kbd class="key">1</kbd><kbd class="key">2</kbd><kbd class="key">3</kbd><kbd class="key">+</kbd><kbd class="key">⌥</kbd><kbd class="key">Space</kbd><kbd class="key off">▽</kbd><kbd class="key">.</kbd><kbd class="key">0</kbd><kbd class="key">=</kbd></div></div>
+<h3>第 2 層：功能鍵與媒體</h3>
+<div class="kb" role="group" aria-label="第 2 層鍵位"><div class="half"><kbd class="key">Ins</kbd><kbd class="key">Home</kbd><kbd class="key">↑</kbd><kbd class="key">End</kbd><kbd class="key">PgUp</kbd><span class="gap"></span><kbd class="key">Del</kbd><kbd class="key">←</kbd><kbd class="key">↓</kbd><kbd class="key">→</kbd><kbd class="key">PgDn</kbd><span class="gap"></span><kbd class="key">巨集</kbd><kbd class="key">音量+</kbd><kbd class="key off">✕</kbd><kbd class="key off">✕</kbd><kbd class="key off">▽</kbd><kbd class="key off">▽</kbd><kbd class="key layer">回 L0</kbd><kbd class="key">音量−</kbd><kbd class="key off">▽</kbd><kbd class="key off">▽</kbd><kbd class="key off">▽</kbd><kbd class="key off">▽</kbd></div><div class="half"><span class="gap"></span><kbd class="key">↑</kbd><kbd class="key">F7</kbd><kbd class="key">F8</kbd><kbd class="key">F9</kbd><kbd class="key">F10</kbd><span class="gap"></span><kbd class="key">↓</kbd><kbd class="key">F4</kbd><kbd class="key">F5</kbd><kbd class="key">F6</kbd><kbd class="key">F11</kbd><kbd class="key off">▽</kbd><kbd class="key off">✕</kbd><kbd class="key">F1</kbd><kbd class="key">F2</kbd><kbd class="key">F3</kbd><kbd class="key">F12</kbd><kbd class="key off">▽</kbd><kbd class="key off">▽</kbd><kbd class="key layer">回 L0</kbd><kbd class="key">PrtSc</kbd><kbd class="key">ScrLk</kbd><kbd class="key">播放</kbd></div></div>
+<p>左下方的「巨集」鍵在原廠設定中用來輸出韌體版本，未實際觸發確認。</p>
+
+<h2>在 Mac 上使用</h2>
+<ul>
+<li><strong>不用裝驅動程式</strong>，接上 USB 就能打字。</li>
+<li><strong>沒有 Caps Lock</strong>：習慣用它切換中英輸入法的話，改用 <code>Control + Space</code>，或另外指定一個鍵。</li>
+<li><strong>Karabiner 的全域規則也會套用</strong>：實際結果和鍵位圖不同時，先檢查 Karabiner。只想對 Atreus 生效的規則，加上這段條件：</li>
+</ul>
+<pre><code>{
+  "type": "device_if",
+  "identifiers": [{ "vendor_id": 4617, "product_id": 8963 }]
+}</code></pre>
+
+<h2 id="safe">安全改鍵流程</h2>
+<p>鍵位存在鍵盤裡，改完換到別台電腦也有效。</p>
+<ol>
+<li><strong>先備份</strong>：保留一份改之前的鍵位。出廠鍵位可用<a href="https://github.com/yaojing277/jimmy-agent/blob/main/jimmy_scripts/atreus_backup/atreus_keymap_20261228.json">這份備份檔</a>。</li>
+<li><strong>開啟 Chrysalis 網頁版</strong>：用 Chrome 系瀏覽器開 <a href="https://chrysalis.keyboard.io">chrysalis.keyboard.io</a>，按 Connect 選 Atreus。</li>
+<li><strong>一次只改幾個鍵</strong>，再存到鍵盤。</li>
+<li><strong>存檔後逐層核對</strong>：確認沒改的鍵也維持原樣。</li>
+</ol>
+<p>左下角的 <code>Esc</code> 建議留在原位，更新韌體時要按住它。論壇有人移走後更新失敗，移回去才成功。</p>
+
+<h2>更新韌體</h2>
+<ol>
+<li>先備份鍵位。官方步驟會恢復原廠設定，<strong>自訂鍵位會被清掉</strong>。</li>
+<li>在 Chrysalis 按 Connect，從左側選單進入 Firmware Update。</li>
+<li>打開恢復原廠設定的滑桿。</li>
+<li>按住 <code>Esc</code>，點 Update firmware，<strong>繼續按著</strong>再點 OK。</li>
+</ol>
+
+<h2>規格</h2>
+<div class="scroll"><table>
+<tbody>
+<tr><th>按鍵</th><td>44 鍵，電腦上支援全鍵無衝；Android 最多同時 10 鍵</td></tr>
+<tr><th>軸體</th><td>Kailh MX 相容軸，可熱插拔；插座標稱可換軸 100 次</td></tr>
+<tr><th>鍵帽</th><td>PBT、XDA 高度，F／J 有定位凸點</td></tr>
+<tr><th>處理器</th><td>ATmega32U4</td></tr>
+<tr><th>韌體</th><td>Kaleidoscope（開源），也支援 QMK</td></tr>
+<tr><th>連線</th><td>有線，附 1.5 公尺 USB-A 轉 USB-C 線</td></tr>
+<tr><th>USB 識別碼</th><td><code>1209:2303</code></td></tr>
+<tr><th>保固</th><td>一年；拆開外殼不影響保固，弄壞電路則不保</td></tr>
+</tbody>
+</table></div>
+<p>軸體、鍵帽與處理器取自搜尋結果摘要，未逐一核對官方商品頁；尺寸與重量沒有查到。</p>
+
+<footer>
+資料來源：<a href="https://shop.keyboard.io/pages/atreus-getting-started">新手入門與韌體更新</a>、<a href="https://shop.keyboard.io/pages/typing-on-the-atreus">層的使用說明</a>、<a href="https://shop.keyboard.io/pages/faqs">常見問題</a>、<a href="https://shop.keyboard.io/products/keyboardio-atreus">商品頁</a>、<a href="https://www.hackster.io/news/the-keyboardio-atreus-offers-a-compact-44-key-design-powered-by-an-atmega32u4-mcu-9739ec064f69">Hackster 報導</a>、<a href="https://kaleidoscope.readthedocs.io/">Kaleidoscope 文件</a>；論壇：<a href="https://community.keyboard.io/t/atreus-layout-corruption-with-firmware-v0-92-6/6779">0.92.6 鍵位錯亂</a>、<a href="https://community.keyboard.io/t/chrysalis-0-8-0-1-fail-to-flash-atreus-on-mac/4573">Mac 更新韌體失敗</a>。整理日期：2026-12-28
+</footer>
+</main>
+</body>
+</html>
